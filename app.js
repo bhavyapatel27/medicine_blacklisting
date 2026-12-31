@@ -2658,13 +2658,13 @@ function openOrderModal() {
     ...cartFlagData.attentionCategories(counts),
     ...overrideAttentionCategories(),
     ...dailyThresholdAttentionCategories(),
-    ...(blocked.length ? [{ key: "blocklist", label: `${blocked.length} Blacklisted product${blocked.length === 1 ? "" : "s"}` }] : [])
+    ...(blocked.length ? [{ key: "blocklist", label: `${blocked.length} Blacklisted product${blocked.length === 1 ? "" : "s"}. If you continue, these blacklisted products will be removed from your order basket.` }] : [])
   ];
   const hasAttention = categories.length > 0;
   const productCount = state.basket.length;
   openConfirmation({
     title: hasAttention ? "Review before placing order" : "Are you sure?",
-    message: blocked.length ? `${eligible.length} of ${productCount} products can be ordered (${formatCurrency(total)}). ${blocked.length} blacklisted product${blocked.length === 1 ? "" : "s"} will not be sent to a supplier.` : `You are about to place an order for ${productCount} product${productCount === 1 ? "" : "s"} with a total order value of ${formatCurrency(total)}.`,
+    message: blocked.length ? `${eligible.length} of ${productCount} products can be ordered (${formatCurrency(total)}).` : `You are about to place an order for ${productCount} product${productCount === 1 ? "" : "s"} with a total order value of ${formatCurrency(total)}.`,
     categories,
     cancelLabel: hasAttention ? "Review Basket" : "No",
     confirmLabel: hasAttention ? "Place Order" : "Yes",
